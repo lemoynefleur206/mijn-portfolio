@@ -1,9 +1,9 @@
 [
   {
-    "titel": "Project 1",
-    "samenvatting": "De nieuwste projecten komen weldra online.",
-    "afbeelding": "images/overleg.jpg",
-    "alt": "Overleg voor project 1",
+    "titel": "Webwiz",
+    "samenvatting": "We hebben voor een bedrijf een volledig bekabelingsplan gemaakt",
+    "afbeelding": "images/webwiz.png",
+    "alt": "grondplan van de bekabeling",
     "link": "project1.html"
   },
   {

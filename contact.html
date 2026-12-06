@@ -10,25 +10,42 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Ubuntu&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="css/tailwind.css">
   <link rel="stylesheet" href="css/style.css">
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  >
+  <script defer 
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script defer src="json/dark-mode.js"></script>
+  <script defer src="json/script.js"></script>
   <script defer src="json/portfolio.js"></script>
   <script defer src="json/menu.js"></script>
+  <script defer src="json/kaart.js"></script>
 </head>
 
-<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col justify-between">
+<body class="bg-gray-50 text-gray-800 dark:bg-gray-900 dark:text-gray-100 min-h-screen flex flex-col justify-between">
   <div>
-    <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+    <header class="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 sticky top-0 z-50">
       <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col md:flex-row md:items-center md:justify-between">
         <div class="flex items-center justify-between">
           <a href="index.html" class="flex items-center space-x-3">
             <img src="images/logo.png" alt="FL Logo" width="40" height="40" class="h-9 w-auto object-contain">
-            <span class="text-xl font-bold text-gray-900 tracking-tight">Fleur Lemoyne</span>
+            <span class="text-xl font-bold text-gray-900 dark:text-gray-100 tracking-tight">Fleur Lemoyne</span>
           </a>
 
           <label for="menu-toggle"
-            class="md:hidden border border-gray-300 rounded-lg px-3 py-1.5 text-gray-700 text-sm font-medium cursor-pointer hover:bg-gray-50 select-none">
-            Menu
+            class="md:hidden border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-1.5 text-gray-700 dark:text-gray-200 text-sm font-medium cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 select-none">
+            <strong>Menu</strong>
           </label>
         </div>
 
@@ -38,37 +55,43 @@
           <ul class="flex flex-col md:flex-row space-y-1 md:space-y-0 md:space-x-2">
             <li>
               <a href="index.html"
-                class="block px-3 py-2 rounded-lg text-gray-700 font-medium hover:bg-gray-100 transition-colors">
-                Home
+                class="block px-3 py-2 rounded-lg text-gray-700 dark:text-gray-200 font-medium hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                <strong>Home</strong>
               </a>
             </li>
             <li class="relative group">
               <div class="flex items-center">
-                <a href="portfolio.html" aria-current="page"
-                  class="block px-3 py-2 rounded-lg bg-blue-100 text-blue-900 font-semibold transition-colors">
+                <a href="portfolio.html"
+                  class="block px-3 py-2 rounded-lg text-gray-700 dark:text-gray-200 font-medium hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
                   Portfolio
                 </a>
                 <button type="button" data-submenu-toggle aria-expanded="false"
                   aria-label="Submenu Portfolio openen"
-                  class="px-2 py-2 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors">
+                  class="px-2 py-2 rounded-lg text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
                   <i class="fa-solid fa-chevron-down text-xs" aria-hidden="true"></i>
                 </button>
               </div>
               <ul data-submenu
-                class="hidden md:group-hover:block md:focus-within:block mt-1 md:mt-0 md:absolute md:left-0 md:top-full md:w-56 bg-white border border-gray-200 rounded-lg shadow-md py-1 z-50">
-                <li><a href="project1.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Project 1</a></li>
-                <li><a href="project2.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Project 2</a></li>
-                <li><a href="project3.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Project 3</a></li>
-                <li><a href="project4.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Project 4</a></li>
-                <li><a href="project5.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Project 5</a></li>
-                <li><a href="project6.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Project 6</a></li>
+                class="hidden md:group-hover:block md:focus-within:block mt-1 md:mt-0 md:absolute md:left-0 md:top-full md:w-56 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-md py-1 z-50">
+                <li><a href="project1.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"><strong>Project 1</strong></a></li>
+                <li><a href="project2.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"><strong>Project 2</strong></a></li>
+                <li><a href="project3.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"><strong>Project 3</strong></a></li>
+                <li><a href="project4.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"><strong>Project 4</strong></a></li>
+                <li><a href="project5.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"><strong>Project 5</strong></a></li>
+                <li><a href="project6.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"><strong>Project 6</strong></a></li>
               </ul>
             </li>
             <li>
-              <a href="contact.html"
-                class="block px-3 py-2 rounded-lg text-gray-700 font-medium hover:bg-gray-100 transition-colors">
-                Contact
+              <a href="contact.html" aria-current="page"
+                class="block px-3 py-2 rounded-lg bg-blue-100 text-blue-900 dark:bg-blue-900 dark:text-blue-100 font-semibold transition-colors">
+                <strong>Contact</strong>
               </a>
+            </li>
+            <li>
+              <button type="button" id="modus-knop" aria-pressed="false"
+                class="block px-3 py-2 rounded-lg bg-gray-200 text-gray-900 text-sm font-medium hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-100 dark:hover:bg-gray-600 transition-colors cursor-pointer">
+                Donkere modus
+              </button>
             </li>
           </ul>
         </nav>
@@ -78,35 +101,35 @@
     <div class="max-w-5xl mx-auto px-4 my-8 grid grid-cols-1 md:grid-cols-3 gap-8">
       <main class="md:col-span-2 space-y-6">
         <div class="space-y-1">
-          <h1 class="text-4xl font-bold text-blue-700 tracking-tight">Contact</h1>
-          <p class="text-gray-600">Heb je een vraag of wil je samenwerken? Vul het onderstaande formulier in of stuur
+          <h1 class="text-4xl font-bold text-blue-700 dark:text-blue-400 tracking-tight">Contact</h1>
+          <p class="text-gray-600 dark:text-gray-300">Heb je een vraag of wil je samenwerken? Vul het onderstaande formulier in of stuur
             een bericht.</p>
         </div>
 
-        <form name="contactformulier" method="post" data-netlify="true" class="space-y-4 bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+        <form name="contactformulier" method="post" data-netlify="true" class="space-y-4 bg-white dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
           <div>
-            <label for="naam" class="block text-sm font-medium text-gray-700 mb-1">Naam</label>
+            <label for="naam" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Naam</label>
             <input type="text" id="naam" name="naam" autocomplete="name" required placeholder="Jouw naam"
-              class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+              class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-400 rounded-lg text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
           </div>
 
           <div>
-            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">E-mailadres</label>
+            <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">E-mailadres</label>
             <input type="email" id="email" name="email" autocomplete="email" required
               placeholder="jouwnaam@voorbeeld.be"
-              class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+              class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-400 rounded-lg text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
           </div>
 
           <div>
-            <label for="onderwerp" class="block text-sm font-medium text-gray-700 mb-1">Onderwerp</label>
+            <label for="onderwerp" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Onderwerp</label>
             <input type="text" id="onderwerp" name="onderwerp" required placeholder="Waar gaat het over?"
-              class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+              class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-400 rounded-lg text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
           </div>
 
           <div>
-            <label for="bericht" class="block text-sm font-medium text-gray-700 mb-1">Bericht</label>
+            <label for="bericht" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Bericht</label>
             <textarea id="bericht" name="bericht" rows="4" required placeholder="Typ hier je bericht..."
-              class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"></textarea>
+              class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-400 rounded-lg text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"></textarea>
           </div>
 
           <button type="submit"
@@ -117,33 +140,34 @@
         </form>
       </main>
 
-      <aside class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm self-start space-y-4">
-        <h2 class="text-xl font-bold text-gray-900">Contactgegevens</h2>
-        <ul class="space-y-3 text-sm text-gray-700">
+      <aside class="bg-white dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm self-start space-y-4">
+        <h2 class="text-xl font-bold text-gray-900 dark:text-gray-100">Contactgegevens</h2>
+        <ul class="space-y-3 text-sm text-gray-700 dark:text-gray-300">
           <li class="flex items-center space-x-3">
-            <i class="fa-solid fa-user text-blue-600" aria-hidden="true"></i>
+            <i class="fa-solid fa-user text-blue-600 dark:text-blue-400" aria-hidden="true"></i>
             <span><strong>Naam:</strong> Fleur Lemoyne</span>
           </li>
           <li class="flex items-center space-x-3">
-            <i class="fa-solid fa-graduation-cap text-blue-600" aria-hidden="true"></i>
+            <i class="fa-solid fa-graduation-cap text-blue-600 dark:text-blue-400" aria-hidden="true"></i>
             <span><strong>Opleiding:</strong> Systeem- en netwerkbeheer</span>
           </li>
           <li class="flex items-center space-x-3">
-            <i class="fa-solid fa-building-columns text-blue-600" aria-hidden="true"></i>
+            <i class="fa-solid fa-building-columns text-blue-600 dark:text-blue-400" aria-hidden="true"></i>
             <span><strong>School:</strong> AP Hogeschool Antwerpen</span>
           </li>
           <li class="flex items-center space-x-3">
-            <i class="fa-regular fa-envelope text-blue-600" aria-hidden="true"></i>
+            <i class="fa-regular fa-envelope text-blue-600 dark:text-blue-400" aria-hidden="true"></i>
             <span><strong>E-mail:</strong> <a href="mailto:fleur.lemoyne@student.ap.be"
-                class="text-blue-700 hover:underline">fleur.lemoyne@student.ap.be</a></span>
+                class="text-blue-700 dark:text-blue-300 hover:underline">fleur.lemoyne@student.ap.be</a></span>
           </li>
         </ul>
+        <div id="kaart" class="w-full h-96 rounded-lg shadow relative z-0 [&_img]:max-w-none" style="height: 200px; width: 100%;"></div>
       </aside>
     </div>
   </div>
-  <footer class="bg-white border-t border-gray-200 mt-12 py-6 text-center text-sm text-gray-500">
+  <footer class="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 mt-12 py-6 text-center text-sm text-gray-500 dark:text-gray-400">
     <div class="max-w-5xl mx-auto px-4">
-      <p>&copy; 2026 Fleur Lemoyne — Student systeem- en netwerkbeheer aan AP Hogeschool Antwerpen.</p>
+      <p>&copy; <span data-jaar>2026</span> Fleur Lemoyne — Student systeem- en netwerkbeheer aan AP Hogeschool Antwerpen.</p>
     </div>
   </footer>
 </body>

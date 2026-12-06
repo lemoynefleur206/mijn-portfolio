@@ -10,25 +10,30 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Ubuntu&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="css/tailwind.css">
   <link rel="stylesheet" href="css/style.css">
+  <script defer src="json/dark-mode.js"></script>
+  <script defer src="json/script.js"></script>
   <script defer src="json/portfolio.js"></script>
   <script defer src="json/menu.js"></script>
 </head>
 
-<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col justify-between">
+<body class="bg-gray-50 text-gray-800 dark:bg-gray-900 dark:text-gray-100 min-h-screen flex flex-col justify-between">
   <div>
-    <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+    <header class="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 sticky top-0 z-50">
       <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col md:flex-row md:items-center md:justify-between">
         <div class="flex items-center justify-between">
           <a href="index.html" class="flex items-center space-x-3">
             <img src="images/logo.png" alt="FL Logo" width="40" height="40" class="h-9 w-auto object-contain">
-            <span class="text-xl font-bold text-gray-900 tracking-tight">Fleur Lemoyne</span>
+            <span class="text-xl font-bold text-gray-900 dark:text-gray-100 tracking-tight">Fleur Lemoyne</span>
           </a>
 
           <label for="menu-toggle"
-            class="md:hidden border border-gray-300 rounded-lg px-3 py-1.5 text-gray-700 text-sm font-medium cursor-pointer hover:bg-gray-50 select-none">
-            Menu
+            class="md:hidden border border-gray-300 dark:border-gray-600 rounded-lg px-3 py-1.5 text-gray-700 dark:text-gray-200 text-sm font-medium cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 select-none">
+            <strong>Menu</strong>
           </label>
         </div>
 
@@ -38,37 +43,43 @@
           <ul class="flex flex-col md:flex-row space-y-1 md:space-y-0 md:space-x-2">
             <li>
               <a href="index.html"
-                class="block px-3 py-2 rounded-lg text-gray-700 font-medium hover:bg-gray-100 transition-colors">
-                Home
+                class="block px-3 py-2 rounded-lg text-gray-700 dark:text-gray-200 font-medium hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                <strong>Home</strong>
               </a>
             </li>
             <li class="relative group">
               <div class="flex items-center">
                 <a href="portfolio.html" aria-current="page"
-                  class="block px-3 py-2 rounded-lg bg-blue-100 text-blue-900 font-semibold transition-colors">
+                  class="block px-3 py-2 rounded-lg bg-blue-100 text-blue-900 dark:bg-blue-900 dark:text-blue-100 font-semibold transition-colors">
                   Portfolio
                 </a>
                 <button type="button" data-submenu-toggle aria-expanded="false"
                   aria-label="Submenu Portfolio openen"
-                  class="px-2 py-2 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors">
+                  class="px-2 py-2 rounded-lg text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
                   <i class="fa-solid fa-chevron-down text-xs" aria-hidden="true"></i>
                 </button>
               </div>
               <ul data-submenu
-                class="hidden md:group-hover:block md:focus-within:block mt-1 md:mt-0 md:absolute md:left-0 md:top-full md:w-56 bg-white border border-gray-200 rounded-lg shadow-md py-1 z-50">
-                <li><a href="project1.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Project 1</a></li>
-                <li><a href="project2.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Project 2</a></li>
-                <li><a href="project3.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Project 3</a></li>
-                <li><a href="project4.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Project 4</a></li>
-                <li><a href="project5.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Project 5</a></li>
-                <li><a href="project6.html" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Project 6</a></li>
+                class="hidden md:group-hover:block md:focus-within:block mt-1 md:mt-0 md:absolute md:left-0 md:top-full md:w-56 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-md py-1 z-50">
+                <li><a href="project1.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"><strong>Project 1</strong></a></li>
+                <li><a href="project2.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"><strong>Project 2</strong></a></li>
+                <li><a href="project3.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"><strong>Project 3</strong></a></li>
+                <li><a href="project4.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"><strong>Project 4</strong></a></li>
+                <li><a href="project5.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"><strong>Project 5</strong></a></li>
+                <li><a href="project6.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"><strong>Project 6</strong></a></li>
               </ul>
             </li>
             <li>
               <a href="contact.html"
-                class="block px-3 py-2 rounded-lg text-gray-700 font-medium hover:bg-gray-100 transition-colors">
-                Contact
+                class="block px-3 py-2 rounded-lg text-gray-700 dark:text-gray-200 font-medium hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                <strong>Contact</strong>
               </a>
+            </li>
+            <li>
+              <button type="button" id="modus-knop" aria-pressed="false"
+                class="block px-3 py-2 rounded-lg bg-gray-200 text-gray-900 text-sm font-medium hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-100 dark:hover:bg-gray-600 transition-colors cursor-pointer">
+                Donkere modus
+              </button>
             </li>
           </ul>
         </nav>
@@ -78,40 +89,40 @@
     <div class="max-w-5xl mx-auto px-4 my-8 grid grid-cols-1 md:grid-cols-3 gap-8">
         
         <main class="md:col-span-2 space-y-6">
-            <section class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm space-y-4">
-                <h1 class="text-3xl font-bold text-gray-900">projectnaam</h1>
-                <p class="text-gray-700">Een gedetailleerd overzicht van het ontwerp.</p>
+            <section class="bg-white dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm space-y-4">
+                <h1 class="text-3xl font-bold text-gray-900 dark:text-gray-100">Webwiz</h1>
+                <p class="text-gray-700 dark:text-gray-300">Voor de nieuwe kantoorverdieping van Webwiz hebben we een volledig gestructureerd bekabelingsplan uitgewerkt, inclusief grondplan in Packet Tracer, patchplan, aankooplijst en rack lay-out.</p>
                 
-                <figure class="bg-gray-50 p-4 rounded-lg border border-gray-200">
-                    <div class="h-64 bg-gray-200 rounded-lg flex items-center justify-center text-gray-500 mb-3">
-                        projectbeeld
-                    </div>
-                    <figcaption class="text-sm font-medium text-gray-600 text-center">projectnaam</figcaption>
+                <figure class="bg-gray-50 dark:bg-gray-900 p-4 rounded-lg border border-gray-200 dark:border-gray-700">
+                    
+                        <img alt="grondplan packet tracer bekabeling" src="images/webwiz.png" width="1200" height="800">
+                    <figcaption class="text-sm font-medium text-gray-600 dark:text-gray-300 text-center">grondplan packet tracer bekabeling</figcaption>
                 </figure>
 
                 <div class="space-y-2 pt-2">
-                    <h2 class="text-2xl font-bold text-gray-800">Wat ik maakte</h2>
-                    <p class="text-gray-700">Voor dit project</p>
+                    <h2 class="text-l font-bold text-gray-800 dark:text-gray-100">Voor het nieuwe kantoor van Webwiz (24 werkplekken, 2 on-prem servers, desktops, vaste en uitleenlaptops, VoIP-telefoons en MFP-printers) ontwierpen we een overzichtelijk en uitbreidbaar netwerk met afgesloten patchkasten, wandcontactdozen (wall mounts) en nette kabelgoten onder de verhoogde vloer.</h2>
+                    <p class="text-gray-700 dark:text-gray-300"> Voor dit project werkte ik samen aan het gestructureerde bekabelingsplan voor de kantoorverdieping van Webwiz, zodat het netwerk voldoet aan de vereisten rond werkplekken, servers, VoIP-telefoons, wifi en printers met voldoende uitbreidingsmarge en fysieke beveiliging. Daarbij maakten we het bekabelingsplan in Packet Tracer met bend points, de rack lay-out in PDF met U-eenheden en poortidentificaties tussen de actieve componenten, het patchplan in Excel met kolomfilters voor vrije poorten, en de aankooplijst in PDF met eenheidsprijzen, totaalprijs en links naar de datasheets.
+                    </p>
                 </div>
             </section>
         </main>
 
         <aside class="space-y-6">
-            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm space-y-4 self-start">
-                <h2 class="text-xl font-bold text-gray-900">Projectinfo</h2>
-                <ul class="space-y-3 text-sm text-gray-700">
-                    <li><strong>Technologieën:</strong> hier moet nog iets komen</li>
-                    <li><strong>Vak:</strong> hier moet nog iets komen</li>
-                    <li><strong>Datum:</strong> 2027</li>
+            <div class="bg-white dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm space-y-4 self-start">
+                <h2 class="text-xl font-bold text-gray-900 dark:text-gray-100">Projectinfo</h2>
+                <ul class="space-y-3 text-sm text-gray-700 dark:text-gray-300">
+                    <li><strong>Technologieën:</strong> Gestructureerd bekabelen (UTP/patchpanels/wall mounts), Packet Tracer, VoIP, Wi-Fi, 19-inch rackinrichting & patchplan</li>
+                    <li><strong>Vak:</strong> Datacom en netwerken</li>
+                    <li><strong>Datum: </strong> November 2026</li>
                 </ul>
             </div>
         </aside>
     </div>
 </div>
 
-<footer class="bg-white border-t border-gray-200 mt-12 py-6 text-center text-sm text-gray-500">
+<footer class="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 mt-12 py-6 text-center text-sm text-gray-500 dark:text-gray-400">
     <div class="max-w-5xl mx-auto px-4">
-        <p>&copy; 2026 Fleur Lemoyne — Student systeem- en netwerkbeheer aan AP Hogeschool Antwerpen.</p>
+        <p>&copy; <span data-jaar>2026</span> Fleur Lemoyne — Student systeem- en netwerkbeheer aan AP Hogeschool Antwerpen.</p>
     </div>
 </footer>
 

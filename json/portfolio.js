@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   toonToestand("laden");
 
-  fetch("json/projecten.js")
+  fetch("json/projecten.json")
     .then((response) => {
       if (!response.ok) {
         throw new Error(`HTTP-fout: ${response.status}`);
