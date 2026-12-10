@@ -34,7 +34,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const fragment = document.createDocumentFragment();
 
-      projecten.forEach((project) => {
+      const limiet = Number(lijstEl.dataset.limiet || 0);
+      const zichtbareProjecten = limiet > 0 ? projecten.slice(0, limiet) : projecten;
+
+
+      zichtbareProjecten.forEach((project) => {
         const kloon = templateEl.content.cloneNode(true);
         const img = kloon.querySelector("img");
         const titel = kloon.querySelector("h2");

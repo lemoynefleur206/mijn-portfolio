@@ -15,6 +15,15 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="css/tailwind.css">
   <link rel="stylesheet" href="css/style.css">
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  >
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="crossorigin=""
+  ></script>
+  <script defer src="json/kaart.js"></script>
   <script defer src="json/dark-mode.js"></script>
   <script defer src="json/script.js"></script>
   <script defer src="json/portfolio.js"></script>
@@ -42,15 +51,15 @@
         <nav aria-label="Hoofdmenu" class="hidden peer-checked:block md:block mt-4 md:mt-0">
           <ul class="flex flex-col md:flex-row space-y-1 md:space-y-0 md:space-x-2">
             <li>
-              <a href="index.html"
-                class="block px-3 py-2 rounded-lg text-gray-700 dark:text-gray-200 font-medium hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+              <a href="index.html" aria-current="page"
+                class="block px-3 py-2 rounded-lg bg-blue-100 text-blue-900 dark:bg-blue-900 dark:text-blue-100 font-semibold transition-colors">
                 <strong>Home</strong>
               </a>
             </li>
             <li class="relative group">
               <div class="flex items-center">
-                <a href="portfolio.html" aria-current="page"
-                  class="block px-3 py-2 rounded-lg bg-blue-100 text-blue-900 dark:bg-blue-900 dark:text-blue-100 font-semibold transition-colors">
+                <a href="portfolio.html"
+                  class="block px-3 py-2 rounded-lg text-gray-700 dark:text-gray-200 font-medium hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
                   Portfolio
                 </a>
                 <button type="button" data-submenu-toggle aria-expanded="false" aria-label="Submenu Portfolio openen"
@@ -60,7 +69,7 @@
               </div>
               <ul data-submenu
                 class="hidden md:group-hover:block md:focus-within:block mt-1 md:mt-0 md:absolute md:left-0 md:top-full md:w-56 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-md py-1 z-50">
-                <li><a href="project1.html"
+                <li><a href="webwiz.html"
                     class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"><strong>Project
                       1</strong></a></li>
                 <li><a href="project2.html"
@@ -89,7 +98,7 @@
             <li>
               <button type="button" id="modus-knop" aria-pressed="false"
                 class="block px-3 py-2 rounded-lg bg-gray-200 text-gray-900 text-sm font-medium hover:bg-gray-300 dark:bg-gray-700 dark:text-gray-100 dark:hover:bg-gray-600 transition-colors cursor-pointer">
-                Donkere modus
+                <img src="images/mode.png" alt="licht of donkere modus">
               </button>
             </li>
           </ul>
@@ -100,7 +109,7 @@
     <section class="relative bg-slate-900 text-white py-20 bg-[url('images/bureau.jpg')] bg-cover bg-center">
       <div class="absolute inset-0 bg-slate-950/75"></div>
       <div class="relative max-w-5xl mx-auto px-4 space-y-3">
-        <span class="text-[#0071BC] uppercase tracking-widest text-xs font-semibold block">portfolio</span>
+        <span class="text-blue-400 dark:text-blue-400 uppercase tracking-widest text-s font-semibold block">portfolio</span>
         <h1 class="text-4xl md:text-5xl font-bold tracking-tight">Fleur Lemoyne</h1>
         <p class="text-slate-300 text-lg md:text-xl max-w-2xl leading-relaxed">
           Student systeem- en netwerkbeheer aan AP Hogeschool Antwerpen.
@@ -126,34 +135,32 @@
         </section>
         <div>
           <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100 tracking-tight">Wie ben ik?</h2>
-          <p class="dark:text-gray-300">Ik ben Fleur Lemoyne, student Systeem- en netwerkbeheer aan AP Hogeschool. Van
-            kinderen begeleiden naar systemen beheren: op het eerste gezicht twee verschillende werelden, maar
-            verantwoordelijkheid, geduld en probleemoplossend denken vormen de rode draad. Die kwaliteiten neem ik mee
-            in mijn opleiding en mijn ambitie om veilige, stabiele en efficiënte IT-omgevingen te creëren. En thuis?
-            Daar zorg ik met plezier voor mijn twee honden.</p>
+          <p class="dark:text-gray-300 py-2">Ik ben Fleur Lemoyne, student Systeem- en netwerkbeheer aan AP Hogeschool. Van kinderen begeleiden naar systemen beheren: op het eerste gezicht twee verschillende werelden, maar verantwoordelijkheid, geduld en probleemoplossend denken vormen de rode draad. Die kwaliteiten neem ik mee in mijn opleiding en mijn ambitie om veilige, stabiele en efficiënte IT-omgevingen te creëren. En thuis? Daar zorg ik met plezier voor mijn twee honden.</p>
+          <p class="dark:text-gray-300 py-2">
+            Mijn interesse in IT groeide vanuit nieuwsgierigheid naar hoe alles achter de schermen samenwerkt. Waar anderen gewoon gebruikmaken van een netwerk, applicatie of website, wil ik begrijpen hoe de infrastructuur eronder is opgebouwd, hoe servers met elkaar communiceren en hoe je mogelijke storingen of beveiligingsrisico’s voorblijft. Tijdens mijn opleiding aan AP Hogeschool verdiep ik me in onder meer netwerkbeheer, besturingssystemen, virtualisatie, automatisering en webtechnologie. Het geeft me veel voldoening om stap voor stap een complexe opstelling werkend te krijgen, fouten gestructureerd op te sporen en een oplossing neer te zetten die betrouwbaar blijft draaien.
+          </p>
+          <p class="dark:text-gray-300 py-2">
+            Mijn ervaring in het begeleiden van kinderen heeft me bovendien geleerd om rustig te blijven wanneer iets onverwachts gebeurt, helder te communiceren en goed te luisteren naar wat iemand echt nodig heeft. In de IT is die menselijke kant minstens even belangrijk als technische kennis: techniek moet uiteindelijk mensen ondersteunen en werk eenvoudiger maken, niet ingewikkelder. Of ik nu samenwerk in een projectteam of een technisch probleem uitleg, ik streef altijd naar duidelijke afspraken en een praktische aanpak.
+          </p>
+          <p class="dark:text-gray-300 py-2">
+            Op deze portfoliowebsite verzamel ik mijn meest recente projecten, labo-opstellingen en praktijkervaringen. Elk project laat zien hoe ik theorie omzet in de praktijk en mezelf blijf uitdagen om nieuwe technologieën onder de knie te krijgen. Naast mijn studies breng ik mijn vrije tijd graag buiten door tijdens lange wandelingen met mijn twee honden — het ideale moment om mijn hoofd leeg te maken en daarna weer met frisse energie aan een nieuw IT-project te beginnen.
+          </p>
         </div>
+
         <section class="space-y-4">
-          <h2 class="text-xl font-bold text-gray-900 dark:text-gray-100 tracking-tight">Uitgelichte projecten</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <figure
-              class="bg-white dark:bg-gray-800 p-3 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm text-center space-y-2">
-              <img src="images/bureau.jpg" alt="Werkplek en development setup" width="800" height="500"
-                class="w-full aspect-video rounded object-cover">
-              <figcaption class="text-sm text-gray-500 dark:text-gray-400 italic">webwiz</figcaption>
-            </figure>
-            <figure
-              class="bg-white dark:bg-gray-800 p-3 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm text-center space-y-2">
-              <img src="images/serverruimte.jpg" alt="Data center serverruimte" width="800" height="500"
-                class="w-full aspect-video rounded object-cover">
-              <figcaption class="text-sm text-gray-500 dark:text-gray-400 italic">Serverruimte</figcaption>
-            </figure>
-            <figure
-              class="bg-white dark:bg-gray-800 p-3 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm text-center space-y-2">
-              <img src="images/overleg.jpg" alt="Teamoverleg en wireframing" width="800" height="500"
-                class="w-full aspect-video rounded object-cover">
-              <figcaption class="text-sm text-gray-500 dark:text-gray-400 italic">Teamoverleg</figcaption>
-            </figure>
-          </div>
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-gray-100 tracking-tight">Projecten</h2>
+          <p id="status-laden" class="hidden text-sm text-gray-600 dark:text-gray-300">Projecten laden...</p>
+          <p id="status-leeg" class="hidden text-sm text-gray-600 dark:text-gray-300">Geen projecten gevonden.</p>
+          <p id="status-fout" class="hidden text-sm text-red-600 dark:text-red-400">Kon de projecten niet laden.</p>
+          <div id="projecten-lijst" data-limiet="3" class="grid grid-cols-1 sm:grid-cols-3 gap-6"></div>
+          <template id="project-template">
+            <article class="bg-white dark:bg-gray-800 p-4 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm space-y-2">
+              <img src="" alt="" class="w-full h-40 object-cover rounded-lg">
+              <h2 class="text-lg font-bold text-gray-900 dark:text-gray-100"></h2>
+              <p class="text-sm text-gray-600 dark:text-gray-300"></p>
+              <a href="#" class="inline-block text-sm font-medium text-blue-700 dark:text-blue-300 hover:underline">Bekijk project</a>
+            </article>
+          </template>
         </section>
 
       </main>
@@ -164,22 +171,24 @@
         <ul class="space-y-3 text-sm text-gray-700 dark:text-gray-300">
           <li class="flex items-center space-x-3">
             <i class="fa-solid fa-user text-blue-600 dark:text-blue-400" aria-hidden="true"></i>
-            <span><strong>Naam:</strong> Fleur Lemoyne</span>
+            <span>Fleur Lemoyne</span>
           </li>
           <li class="flex items-center space-x-3">
             <i class="fa-solid fa-graduation-cap text-blue-600 dark:text-blue-400" aria-hidden="true"></i>
-            <span><strong>Opleiding:</strong> Systeem- en netwerkbeheer</span>
+            <span>Systeem- en netwerkbeheer</span>
           </li>
           <li class="flex items-center space-x-3">
             <i class="fa-solid fa-building-columns text-blue-600 dark:text-blue-400" aria-hidden="true"></i>
-            <span><strong>School:</strong> AP Hogeschool Antwerpen</span>
+            <span>AP Hogeschool Antwerpen</span>
           </li>
           <li class="flex items-center space-x-3">
             <i class="fa-regular fa-envelope text-blue-600 dark:text-blue-400" aria-hidden="true"></i>
-            <span><strong>E-mail:</strong> <a href="mailto:fleur.lemoyne@student.ap.be"
+            <span><a href="mailto:fleur.lemoyne@student.ap.be"
                 class="text-blue-700 dark:text-blue-300 hover:underline">fleur.lemoyne@student.ap.be</a></span>
           </li>
         </ul>
+        <div id="kaart" class="w-full h-96 rounded-lg shadow relative z-0 [&_img]:max-w-none"
+          style="height: 200px; width: 100%;"></div>
       </aside>
     </div>
   </div>

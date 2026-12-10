@@ -15,6 +15,9 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="css/tailwind.css">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script defer src="json/kaart.js"></script>
   <script defer src="json/dark-mode.js"></script>
   <script defer src="json/script.js"></script>
   <script defer src="json/portfolio.js"></script>
@@ -49,7 +52,7 @@
             </li>
             <li class="relative group">
               <div class="flex items-center">
-                <a href="portfolio.html" aria-current="page"
+                <a href="webwiz.html" aria-current="page"
                   class="block px-3 py-2 rounded-lg bg-blue-100 text-blue-900 dark:bg-blue-900 dark:text-blue-100 font-semibold transition-colors">
                   Portfolio
                 </a>
@@ -61,7 +64,7 @@
               </div>
               <ul data-submenu
                 class="hidden md:group-hover:block md:focus-within:block mt-1 md:mt-0 md:absolute md:left-0 md:top-full md:w-56 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-md py-1 z-50">
-                <li><a href="project1.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"><strong>Project 1</strong></a></li>
+                <li><a href="webwiz.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"><strong>Project 1</strong></a></li>
                 <li><a href="project2.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"><strong>Project 2</strong></a></li>
                 <li><a href="project3.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"><strong>Project 3</strong></a></li>
                 <li><a href="project4.html" class="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700"><strong>Project 4</strong></a></li>
@@ -86,8 +89,8 @@
       </div>
     </header>
 
-    <div class="flex flex-col lg:flex-row gap-6 max-w-5xl mx-auto px-4 my-8">
-      <main class="flex-1 min-w-0">
+    <div class="max-w-5xl mx-auto px-4 my-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <main class="md:col-span-2">
         <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-4">Portfolio</h1>
 
         <p id="status-laden" class="text-sm text-gray-600 dark:text-gray-300 py-4">Projecten worden geladen...</p>
@@ -112,27 +115,30 @@
         </template>
       </main>
 
-      <aside class="bg-white dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm self-start space-y-4">
+      <aside
+        class="bg-white dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm self-start space-y-4 hidden md:block">
         <h2 class="text-xl font-bold text-gray-900 dark:text-gray-100">Contactgegevens</h2>
         <ul class="space-y-3 text-sm text-gray-700 dark:text-gray-300">
           <li class="flex items-center space-x-3">
             <i class="fa-solid fa-user text-blue-600 dark:text-blue-400" aria-hidden="true"></i>
-            <span><strong>Naam:</strong> Fleur Lemoyne</span>
+            <span>Fleur Lemoyne</span>
           </li>
           <li class="flex items-center space-x-3">
             <i class="fa-solid fa-graduation-cap text-blue-600 dark:text-blue-400" aria-hidden="true"></i>
-            <span><strong>Opleiding:</strong> Systeem- en netwerkbeheer</span>
+            <span>Systeem- en netwerkbeheer</span>
           </li>
           <li class="flex items-center space-x-3">
             <i class="fa-solid fa-building-columns text-blue-600 dark:text-blue-400" aria-hidden="true"></i>
-            <span><strong>School:</strong> AP Hogeschool Antwerpen</span>
+            <span>AP Hogeschool Antwerpen</span>
           </li>
           <li class="flex items-center space-x-3">
             <i class="fa-regular fa-envelope text-blue-600 dark:text-blue-400" aria-hidden="true"></i>
-            <span><strong>E-mail:</strong> <a href="mailto:fleur.lemoyne@student.ap.be"
+            <span><a href="mailto:fleur.lemoyne@student.ap.be"
                 class="text-blue-700 dark:text-blue-300 hover:underline">fleur.lemoyne@student.ap.be</a></span>
           </li>
         </ul>
+        <div id="kaart" class="w-full h-96 rounded-lg shadow relative z-0 [&_img]:max-w-none"
+          style="height: 200px; width: 100%;"></div>
       </aside>
     </div>
   </div>
